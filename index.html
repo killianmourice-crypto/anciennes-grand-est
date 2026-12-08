@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Anciennes en Grand Est</title>
+<meta name="description" content="Calendrier des manifestations de véhicules de collection en Grand Est : rassemblements, bourses d'échanges, salons, balades et rendez-vous mensuels d'autos, motos et tracteurs anciens. On bascule entre un agenda par mois et une grille de calendrier, et on filtre par type, département ou mot-clé. Le style reprend la route française : une borne kilométrique annonce la prochaine sortie, au-dessus d'une bande d'asphalte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOIX : agenda de club auto, franc et chaleureux, lisible le dimanche matin sur un téléphone.
+   IDÉE : la route française, avec sa borne kilométrique à capuchon rouge et sa bande d'asphalte à pointillés.
+   IMAGE : une grande borne qui annonce la prochaine sortie (J-x, ville, date), puis l'outil lui-même : agenda ou grille du mois.
+   COULEUR et TYPO : fond blanc en permanence (thème clair forcé), blanc borne, rouge capuchon, asphalte, jaune marquage ; Barlow Condensed pour l'affichage, Barlow pour le texte.
+   MISE EN PAGE : titre et chiffres à gauche, borne à droite, route pleine largeur, barre d'outils compacte ; sur mobile tout s'empile. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#17191d;--mute:#555b66;--line:#e4e5e8;--soft:#f3f4f6;--red:#c8102e;--asph:#2c2f34;--yel:#ffcc00;--blue:#1f56b3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cd{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(32px,5vw,64px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+.hero h1 span{display:block;margin-top:8px;font-size:24px;line-height:1.2;color:var(--red);font-weight:700}
+.hero p{margin:0 0 24px;max-width:52ch;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:32px}
+.stat b{display:block;font:800 40px/1 "Barlow Condensed",sans-serif}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.red b{color:var(--red)}
+.scene{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:340px}
+.borne{position:relative;width:min(260px,70vw);height:320px;border-radius:130px 130px 10px 10px;background:linear-gradient(90deg,#d9d9d4 0,#fff 22%,#fff 70%,#cfcfca 100%);box-shadow:0 2px 0 #b9b9b3;display:flex;flex-direction:column;overflow:hidden;color:#17191d;z-index:1}
+.cap{height:42%;background:linear-gradient(90deg,#9e0c24,#d4142f 25%,#c8102e 70%,#8f0a20);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 8px}
+.cap b{font:800 64px/.9 "Barlow Condensed",sans-serif}
+.cap small{font:600 15px/1.2 "Barlow Condensed",sans-serif;opacity:.9}
+.plaque{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 20px 20px;gap:4px}
+.plaque .town{font:800 clamp(26px,3vw,32px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere}
+.plaque .what{font-size:15px;line-height:1.3;color:#3a3e45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plaque .when{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:#c8102e}
+.shadow{position:absolute;bottom:-10px;left:50%;width:340px;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:0}
+.road{height:56px;background:var(--asph);position:relative;margin-top:-1px}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#f5f5f0 0 48px,transparent 48px 88px)}
+.road::after{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:var(--yel);opacity:.85}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{min-height:300px}.borne{height:280px}.cap b{font-size:52px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Les anciennes en Grand Est <span>Le calendrier des sorties de collection</span></h1>
+      <p>Rassemblements, bourses d'échanges, salons et balades d'autos, motos et tracteurs anciens, des Ardennes au Haut-Rhin. Mis à jour chaque semaine.</p>
+      <div class="stats">
+        <div class="stat red"><b id="s-next">…</b><span>manifestations à venir</span></div>
+        <div class="stat"><b id="s-mens">…</b><span>rendez-vous mensuels</span></div>
+        <div class="stat"><b id="s-maj">…</b><span>dernière mise à jour</span></div>
+      </div>
+    </div>
+    <div class="scene" aria-live="polite">
+      <div class="borne" id="borne">
+        <div class="cap"><small>Prochaine sortie</small><b>…</b></div>
+        <div class="plaque"><div class="town">Chargement</div></div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:12px;padding-bottom:12px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:4px}
+.seg button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:7px;font:700 16px/1 "Barlow Condensed",sans-serif;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field{min-height:44px;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
+input.field{flex:1 1 160px}
+select.field{padding-right:28px;background:#fff;color:var(--ink)}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer;color:var(--mute)}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid #b9bdc5;border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer}.tog input:checked{background:var(--red);border-color:var(--red)}.tog input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.bar .count{margin-left:auto;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.bar{position:static}.bar .count{margin-left:0;width:100%}}
+</style>
+<nav class="bar" aria-label="Affichage et filtres">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Vue"><button type="button" data-v="agenda" aria-pressed="true">Agenda</button><button type="button" data-v="grille" aria-pressed="false">Calendrier</button></div>
+    <input class="field" id="q" type="search" placeholder="Ville, club, marque…" aria-label="Recherche">
+    <select class="field" id="type" aria-label="Type"><option value="">Tous les types</option></select>
+    <select class="field" id="dep" aria-label="Département"><option value="">Tout le Grand Est</option></select>
+    <label class="tog"><input type="checkbox" id="mens"> Mensuels</label>
+    <label class="tog"><input type="checkbox" id="free"> Entrée gratuite</label>
+    <label class="tog"><input type="checkbox" id="past"> Passés</label>
+    <span class="count" id="count"></span>
+  </div>
+</nav>
+
+<style>
+main{padding:8px 0 64px}
+.mh{display:flex;align-items:baseline;gap:12px;margin:48px 0 8px;scroll-margin-top:80px}
+.mh h2{font-size:clamp(32px,4vw,44px);line-height:1;margin:0}
+.mh span{font:700 16px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.day{text-align:center;line-height:1}
+.day b{display:block;font:800 44px/.9 "Barlow Condensed",sans-serif}
+.day span{font:700 15px/1.4 "Barlow Condensed",sans-serif;color:var(--mute);text-transform:uppercase}
+.day.tbc b{font-size:20px;line-height:1.1;color:var(--mute)}
+.ev h3{margin:0 0 4px;font-size:24px;line-height:1.1}
+.ev .place{color:var(--mute);font-size:15px}
+.ev p{margin:8px 0 0;max-width:68ch}
+.ev .src{margin-top:8px;font-size:14px;color:var(--mute)}
+.ev .src a{text-underline-offset:3px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dep{font:800 22px/1 "Barlow Condensed",sans-serif;border:2px solid var(--ink);border-radius:6px;padding:4px 8px;min-width:48px;text-align:center}
+.tag{font:700 14px/1 "Barlow Condensed",sans-serif;padding:6px 8px;border-radius:4px;white-space:nowrap;color:#fff}
+.t-rassemblement{background:var(--red)}.t-bourse{background:#8a6a00}.t-balade{background:#1f56b3}.t-expo{background:#4b5260}.t-mensuel{background:none;color:var(--mute);border:1px solid var(--line)}
+.tbcflag{font:700 14px/1 "Barlow Condensed",sans-serif;padding:6px 8px;border-radius:4px;background:var(--yel);color:#17191d;white-space:nowrap}
+.empty{padding:48px 0;color:var(--mute);font-size:18px;text-align:center}
+.prix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.px{display:inline-flex;align-items:baseline;gap:6px;font-size:15px;padding:4px 10px;border-radius:6px;background:var(--soft)}
+.px b{font:700 15px/1.2 "Barlow Condensed",sans-serif;color:var(--mute)}
+.px.free{background:#e6f4ea}.px.free span{color:#14632f;font-weight:600}
+.px.nc span{color:var(--mute)}
+@media(max-width:600px){.ev{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.side{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center}.day b{font-size:36px}.dep{font-size:18px}}
+</style>
+<style>
+.gh{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+.gh h2{font-size:clamp(32px,4vw,44px);margin:0;flex:1;line-height:1}
+.nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid .dn{font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--mute);padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase}
+.cell{min-height:112px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;border-top:0;border-left:0}
+.cell.out{background:var(--soft);color:var(--mute)}
+.cell.today .n{background:var(--red);color:#fff;border-radius:999px}
+.cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.cell .n{font:700 16px/1 "Barlow Condensed",sans-serif;width:26px;height:26px;display:grid;place-items:center}
+.pill{font-size:13px;line-height:1.25;padding:3px 6px;border-radius:4px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.more{font-size:13px;color:var(--mute)}
+.daylist{margin-top:24px}
+@media(max-width:600px){.cell{min-height:64px;padding:4px}.pill{font-size:0;height:8px;padding:0}.more{font-size:12px}}
+</style>
+<main>
+  <div class="wrap" id="view"><p class="empty">Chargement des manifestations…</p></div>
+</main>
+
+<style>
+.foot{background:var(--asph);color:#e4e6ea;font-size:15px;padding:48px 0}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.foot h3{color:#fff;font-size:22px;margin:0 0 8px}
+.foot p{margin:0}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><h3>Mise à jour automatique</h3><p>Chaque lundi matin, les agendas spécialisés, les offices de tourisme, la presse locale et les pages publiques des clubs et associations sur Facebook et Instagram sont parcourus. Les nouvelles dates sont ajoutées et les dates « à confirmer » sont précisées dès qu'elles sont publiées.</p></div>
+    <div><h3>Avant de prendre la route</h3><p>Les dates viennent des organisateurs et peuvent changer. Vérifiez sur la fiche source avant de partir, surtout quand la date est marquée « à confirmer ».</p></div>
+    <div><h3>Sources suivies</h3><p id="sources">Retrocalage, lesvoitures.fr, agendaautomoto.fr, eterritoire.fr, JDS, offices de tourisme, presse locale, pages Facebook et Instagram des associations.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const DEPS={"08":"Ardennes","10":"Aube","51":"Marne","52":"Haute-Marne","54":"Meurthe-et-Moselle","55":"Meuse","57":"Moselle","67":"Bas-Rhin","68":"Haut-Rhin","88":"Vosges"};
+const TYPES={rassemblement:"Rassemblement",bourse:"Bourse / salon",balade:"Balade / rallye",expo:"Exposition",mensuel:"Rendez-vous mensuel"};
+const TCOL={rassemblement:"var(--red)",bourse:"#8a6a00",balade:"#1f56b3",expo:"#4b5260",mensuel:"#7a808b"};
+const MC=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const JOURS=["dim","lun","mar","mer","jeu","ven","sam"];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const key=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+const t0=new Date(),today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+let events=[],meta=null;
+const st={view:"agenda",q:"",type:"",dep:"",mens:false,past:false,free:false,gy:today.getFullYear(),gm:today.getMonth(),sel:""};
+try{const s=JSON.parse(localStorage.getItem("cal-ge-2")||"null");if(s){Object.assign(st,{view:s.view||"agenda",type:s.type||"",dep:s.dep||"",mens:!!s.mens})}}catch(e){}
+const save=()=>{try{localStorage.setItem("cal-ge-2",JSON.stringify({view:st.view,type:st.type,dep:st.dep,mens:st.mens}))}catch(e){}};
+
+$("type").insertAdjacentHTML("beforeend",Object.entries(TYPES).filter(([k])=>k!=="mensuel").map(([k,v])=>`<option value="${k}">${v}</option>`).join(""));
+$("dep").insertAdjacentHTML("beforeend",Object.entries(DEPS).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join(""));
+$("type").value=st.type;$("dep").value=st.dep;$("mens").checked=st.mens;
+
+const endOf=e=>pd(e.fin)||pd(e.debut);
+function visible(e,ignorePast){
+  if(!ignorePast&&!st.past){const f=endOf(e);if(f&&f<today)return false}
+  if(e.type==="mensuel"&&!st.mens&&st.type!=="mensuel")return false;
+  if(st.type&&e.type!==st.type)return false;
+  if(st.dep&&e.dep!==st.dep)return false;
+  if(st.free&&!/^gratuit/i.test(e.prixVisiteurs||""))return false;
+  if(st.q){const h=[e.titre,e.ville,e.lieu,e.description,e.vehicules,DEPS[e.dep]].join(" ").toLowerCase();if(!st.q.split(/\s+/).every(w=>h.includes(w)))return false}
+  return true;
+}
+const sorted=l=>l.sort((a,b)=>(a.debut||"9").localeCompare(b.debut||"9")||(b.confirme-a.confirme));
+
+function dayBlock(e){
+  const d=pd(e.debut);
+  if(!e.confirme||!d)return `<div class="day tbc"><b>${esc(e.approx||"À venir")}</b></div>`;
+  const f=pd(e.fin);
+  return `<div class="day"><b>${d.getDate()}</b><span>${JOURS[d.getDay()]}${f&&+f!==+d?` → ${f.getDate()}`:""}</span></div>`;
+}
+const px=(l,v)=>{const t=(v||"").trim();return `<span class="px${/^gratuit/i.test(t)?" free":t?"":" nc"}"><b>${l}</b><span>${t?esc(t):"Non communiqué"}</span></span>`};
+function row(e){
+  const url=/^https:\/\//.test(e.source||"")?e.source:"";
+  let host="";try{host=url?new URL(url).hostname.replace(/^www\./,""):""}catch(x){}
+  return `<article class="ev">${dayBlock(e)}
+  <div><h3>${esc(e.titre)}</h3><div class="place">${esc(e.ville)}${e.lieu?` · ${esc(e.lieu)}`:""}${e.vehicules?` · ${esc(e.vehicules)}`:""}</div>
+  ${e.description?`<p>${esc(e.description)}</p>`:""}
+  <div class="prix">${px("Voitures",e.prixVehicules)}${px("Visiteurs",e.prixVisiteurs)}</div>
+  ${url?`<div class="src">Fiche : <a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.sourceNom||host)}</a></div>`:""}</div>
+  <div class="side"><span class="dep" title="${esc(DEPS[e.dep]||"")}">${esc(e.dep)}</span><span class="tag t-${esc(e.type)}">${esc(TYPES[e.type]||e.type)}</span>${e.confirme?"":`<span class="tbcflag">Date à confirmer</span>`}</div></article>`;
+}
+function agenda(list){
+  list=[...list.filter(e=>pd(e.debut)<today&&endOf(e)>=today),...list.filter(e=>!(pd(e.debut)<today&&endOf(e)>=today))];
+  if(!list.length)return `<p class="empty">${events.length?"Aucune sortie ne correspond à ces filtres.":"Le calendrier est vide pour l'instant."}</p>`;
+  const groups=new Map();
+  for(const e of list){const d=pd(e.debut);const k=d&&d<today&&endOf(e)>=today?"0":d?`${d.getFullYear()}-${String(d.getMonth()).padStart(2,"0")}`:"z";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  let h="";for(const [k,l] of groups){const d=pd(l[0].debut);
+    h+=`<div class="mh" id="m-${k}"><h2>${k==="0"?"En ce moment":d?`${cap(MOIS[d.getMonth()])} ${d.getFullYear()}`:"Date à venir"}</h2><span>${l.length} sortie${l.length>1?"s":""}</span></div>${l.map(row).join("")}`}
+  return h;
+}
+function grid(list){
+  const y=st.gy,m=st.gm,first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7));
+  const byDay=new Map();
+  for(const e of list){if(!e.confirme)continue;const a=pd(e.debut),b=pd(e.fin)||a;if(!a)continue;
+    const last=(b-a)/864e5>4?a:b;for(let d=new Date(a);d<=last;d.setDate(d.getDate()+1)){const k=key(d);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(e)}}
+  const tbc=list.filter(e=>!e.confirme&&pd(e.debut)?.getFullYear()===y&&pd(e.debut)?.getMonth()===m);
+  let cells="";
+  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+    if(i===35&&d.getMonth()!==m)break;
+    const k=key(d),evs=byDay.get(k)||[];
+    cells+=`<button type="button" class="cell${d.getMonth()!==m?" out":""}${+d===+today?" today":""}" data-day="${k}" aria-pressed="${st.sel===k}" aria-label="${d.getDate()} ${MOIS[d.getMonth()]} : ${evs.length} sortie${evs.length>1?"s":""}"><span class="n">${d.getDate()}</span>${evs.slice(0,3).map(e=>`<span class="pill" style="background:${TCOL[e.type]||"#555"}">${esc(e.ville)}</span>`).join("")}${evs.length>3?`<span class="more">+${evs.length-3}</span>`:""}</button>`}
+  const selList=st.sel?(byDay.get(st.sel)||[]):[];
+  const sd=st.sel?st.sel.split("-").map(Number):null;
+  return `<div class="gh"><button class="nav" type="button" data-nav="-1" aria-label="Mois précédent">‹</button><h2>${cap(MOIS[m])} ${y}</h2><button class="nav" type="button" data-nav="1" aria-label="Mois suivant">›</button></div>
+  <div class="grid">${["lun","mar","mer","jeu","ven","sam","dim"].map(j=>`<div class="dn">${j}</div>`).join("")}${cells}</div>
+  <div class="daylist">${st.sel?`<div class="mh"><h2>${sd[2]} ${MOIS[sd[1]]}</h2><span>${selList.length} sortie${selList.length>1?"s":""}</span></div>${selList.map(row).join("")||`<p class="empty">Rien ce jour-là.</p>`}`:""}
+  ${tbc.length?`<div class="mh"><h2>Aussi en ${MOIS[m]}</h2><span>dates à confirmer</span></div>${tbc.map(row).join("")}`:""}</div>`;
+}
+function borne(){
+  const up=events.filter(e=>e.type!=="mensuel"&&endOf(e)>=today);
+  $("s-next").textContent=up.length;$("s-mens").textContent=events.filter(e=>e.type==="mensuel").length;
+  const next=sorted(up.filter(e=>e.confirme&&pd(e.debut)>=today))[0],b=$("borne");
+  if(!next){b.innerHTML=`<div class="cap"><small>Prochaine sortie</small><b>—</b></div><div class="plaque"><div class="town">À venir</div></div>`;return}
+  const d=pd(next.debut),n=Math.max(0,Math.round((d-today)/864e5));
+  b.innerHTML=`<div class="cap"><small>Prochaine sortie</small><b>${n===0?"Auj.":"J-"+n}</b></div>
+  <div class="plaque"><div class="town">${esc(next.ville)}</div><div class="what">${esc(next.titre)}</div><div class="when">${JOURS[d.getDay()]}. ${d.getDate()} ${MOIS[d.getMonth()]} · ${esc(next.dep)}</div></div>`;
+}
+function render(){
+  document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view));
+  borne();
+  const list=sorted(events.filter(e=>visible(e,st.view==="grille")));
+  $("count").textContent=events.length?`${list.length} sortie${list.length>1?"s":""} affichée${list.length>1?"s":""}`:"";
+  $("view").innerHTML=st.view==="grille"?grid(list):agenda(list);
+}
+function showMeta(){
+  const d=meta&&meta.derniereMaj?new Date(meta.derniereMaj):null;
+  $("s-maj").textContent=d&&!isNaN(d)?`${d.getDate()} ${MC[d.getMonth()]}`:"—";
+  if(meta&&Array.isArray(meta.sources))$("sources").textContent=meta.sources.join(", ")+".";
+}
+
+document.addEventListener("click",ev=>{
+  const v=ev.target.closest("[data-v]"),nv=ev.target.closest("[data-nav]"),c=ev.target.closest("[data-day]");
+  if(v){st.view=v.dataset.v;save();render()}
+  if(nv){const d=new Date(st.gy,st.gm+ +nv.dataset.nav,1);st.gy=d.getFullYear();st.gm=d.getMonth();st.sel="";render()}
+  if(c){st.sel=st.sel===c.dataset.day?"":c.dataset.day;render();if(st.sel)document.querySelector(".daylist")?.scrollIntoView({behavior:"smooth",block:"nearest"})}
+});
+$("q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();render()});
+$("type").addEventListener("change",e=>{st.type=e.target.value;save();render()});
+$("dep").addEventListener("change",e=>{st.dep=e.target.value;save();render()});
+$("mens").addEventListener("change",e=>{st.mens=e.target.checked;save();render()});
+$("past").addEventListener("change",e=>{st.past=e.target.checked;render()});
+$("free").addEventListener("change",e=>{st.free=e.target.checked;render()});
+
+(async()=>{
+  try{
+    const r=await fetch("events.json?v="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    events=Array.isArray(d.events)?d.events:[];meta=d;showMeta();render();
+  }catch(err){$("view").innerHTML=`<p class="empty">Impossible de charger le calendrier pour le moment. Réessayez dans un instant.</p>`}
+})();
+}
+</script>
+</body>
+</html>
