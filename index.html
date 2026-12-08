@@ -78,7 +78,8 @@ a{color:inherit}button{font:inherit;color:inherit}
 .road{height:72px}
 .convoi{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .convoi svg{position:absolute;bottom:4px;height:54px;width:108px}
-.convoi .roule{animation:roule 48s linear infinite}
+.convoi .roule{left:0;z-index:1;animation-name:roule;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@media (prefers-reduced-motion:reduce){.convoi .roule:nth-child(1){transform:translateX(6vw)}.convoi .roule:nth-child(2){transform:translateX(24vw)}.convoi .roule:nth-child(3){transform:translateX(41vw)}.convoi .roule:nth-child(4){transform:translateX(56vw)}}
 @keyframes roule{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
 @media(max-width:600px){.convoi svg{height:40px;width:80px}}
 
@@ -106,10 +107,10 @@ a{color:inherit}button{font:inherit;color:inherit}
     </div>
   </div>
   <div class="road" aria-hidden="true"><div class="convoi">
-    <svg viewBox="0 0 200 100" style="left:6%"><use href="#v-tracteur"/></svg>
-    <svg viewBox="0 0 200 100" style="left:24%"><use href="#v-berline"/></svg>
-    <svg viewBox="0 0 200 100" style="left:41%"><use href="#v-moto"/></svg>
-    <svg viewBox="0 0 200 100" class="roule" style="left:0"><use href="#v-roadster"/></svg>
+    <svg viewBox="0 0 200 100" class="roule" style="animation-duration:90s;animation-delay:-60s"><use href="#v-tracteur"/></svg>
+    <svg viewBox="0 0 200 100" class="roule" style="animation-duration:60s;animation-delay:-24s"><use href="#v-berline"/></svg>
+    <svg viewBox="0 0 200 100" class="roule" style="animation-duration:46s;animation-delay:-36s;bottom:22px;height:46px;z-index:0"><use href="#v-moto"/></svg>
+    <svg viewBox="0 0 200 100" class="roule" style="animation-duration:36s;animation-delay:-5s;bottom:22px;height:46px;z-index:0"><use href="#v-roadster"/></svg>
   </div></div>
 </header>
 
