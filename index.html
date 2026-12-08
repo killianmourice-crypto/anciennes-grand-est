@@ -12,9 +12,10 @@
 /* VOIX : agenda de club auto, franc et chaleureux, lisible le dimanche matin sur un téléphone.
    IDÉE : la route française, avec sa borne kilométrique à capuchon rouge et sa bande d'asphalte à pointillés.
    IMAGE : une grande borne qui annonce la prochaine sortie (J-x, ville, date), puis l'outil lui-même : agenda ou grille du mois.
-   COULEUR et TYPO : fond blanc en permanence (thème clair forcé), blanc borne, rouge capuchon, asphalte, jaune marquage ; Barlow Condensed pour l'affichage, Barlow pour le texte.
+   COULEUR et TYPO : fond blanc par défaut, mode sombre au choix du visiteur (mémorisé), blanc borne, rouge capuchon, asphalte, jaune marquage ; Barlow Condensed pour l'affichage, Barlow pour le texte.
    MISE EN PAGE : titre et chiffres à gauche, borne à droite, route pleine largeur, barre d'outils compacte ; sur mobile tout s'empile. */
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#17191d;--mute:#555b66;--line:#e4e5e8;--soft:#f3f4f6;--red:#c8102e;--asph:#2c2f34;--yel:#ffcc00;--blue:#1f56b3}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#17191d;--mute:#555b66;--line:#e4e5e8;--soft:#f3f4f6;--red:#c8102e;--asph:#2c2f34;--yel:#ffcc00;--blue:#1f56b3;--field:#fff;--box:#b9bdc5;--free:#e6f4ea;--freeink:#14632f}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121417;--ink:#eef0f3;--mute:#a8aeb9;--line:#2c3038;--soft:#1c1f25;--red:#ff4d5e;--asph:#30343b;--blue:#6ea2ff;--field:#1c1f25;--box:#5c6370;--free:#173524;--freeink:#7fd99c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.cd{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
@@ -23,6 +24,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem("cal-ge-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
 <body>
 
@@ -79,11 +81,11 @@ a{color:inherit}button{font:inherit;color:inherit}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:4px}
 .seg button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:7px;font:700 16px/1 "Barlow Condensed",sans-serif;cursor:pointer;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.field{min-height:44px;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
+.field{min-height:44px;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);padding:0 12px}
 input.field{flex:1 1 160px}
-select.field{padding-right:28px;background:#fff;color:var(--ink)}
+select.field{padding-right:28px;background:var(--field);color:var(--ink)}
 .tog{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer;color:var(--mute)}
-.tog input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid #b9bdc5;border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer}.tog input:checked{background:var(--red);border-color:var(--red)}.tog input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid var(--box);border-radius:5px;background:var(--field);display:grid;place-items:center;cursor:pointer}.tog input:checked{background:var(--red);border-color:var(--red)}.tog input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 .bar .count{margin-left:auto;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{position:static}.bar .count{margin-left:0;width:100%}}
 </style>
@@ -96,6 +98,7 @@ select.field{padding-right:28px;background:#fff;color:var(--ink)}
     <label class="tog"><input type="checkbox" id="mens"> Mensuels</label>
     <label class="tog"><input type="checkbox" id="free"> Entrée gratuite</label>
     <label class="tog"><input type="checkbox" id="past"> Passés</label>
+    <label class="tog"><input type="checkbox" id="dark"> Mode sombre</label>
     <span class="count" id="count"></span>
   </div>
 </nav>
@@ -124,14 +127,14 @@ main{padding:8px 0 64px}
 .prix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .px{display:inline-flex;align-items:baseline;gap:6px;font-size:15px;padding:4px 10px;border-radius:6px;background:var(--soft)}
 .px b{font:700 15px/1.2 "Barlow Condensed",sans-serif;color:var(--mute)}
-.px.free{background:#e6f4ea}.px.free span{color:#14632f;font-weight:600}
+.px.free{background:var(--free)}.px.free span{color:var(--freeink);font-weight:600}
 .px.nc span{color:var(--mute)}
 @media(max-width:600px){.ev{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.side{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center}.day b{font-size:36px}.dep{font-size:18px}}
 </style>
 <style>
 .gh{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
 .gh h2{font-size:clamp(32px,4vw,44px);margin:0;flex:1;line-height:1}
-.nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .grid .dn{font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--mute);padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase}
 .cell{min-height:112px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;border-top:0;border-left:0}
@@ -183,6 +186,7 @@ const save=()=>{try{localStorage.setItem("cal-ge-2",JSON.stringify({view:st.view
 
 $("type").insertAdjacentHTML("beforeend",Object.entries(TYPES).filter(([k])=>k!=="mensuel").map(([k,v])=>`<option value="${k}">${v}</option>`).join(""));
 $("dep").insertAdjacentHTML("beforeend",Object.entries(DEPS).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join(""));
+$("dark").checked=document.documentElement.dataset.mode==="dark";
 $("type").value=st.type;$("dep").value=st.dep;$("mens").checked=st.mens;
 
 const endOf=e=>pd(e.fin)||pd(e.debut);
@@ -275,6 +279,8 @@ $("dep").addEventListener("change",e=>{st.dep=e.target.value;save();render()});
 $("mens").addEventListener("change",e=>{st.mens=e.target.checked;save();render()});
 $("past").addEventListener("change",e=>{st.past=e.target.checked;render()});
 $("free").addEventListener("change",e=>{st.free=e.target.checked;render()});
+const setMode=d=>{document.documentElement.dataset.mode=d?"dark":"light";$("dark").checked=d;try{localStorage.setItem("cal-ge-mode",d?"dark":"light")}catch(x){}};
+$("dark").addEventListener("change",e=>setMode(e.target.checked));
 
 (async()=>{
   try{
