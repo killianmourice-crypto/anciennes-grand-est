@@ -11,7 +11,7 @@
 <style>
 /* VOIX : agenda de club auto, franc et chaleureux, lisible le dimanche matin sur un téléphone.
    IDÉE : la route française, avec sa borne kilométrique à capuchon rouge et sa bande d'asphalte à pointillés.
-   IMAGE : une grande borne qui annonce la prochaine sortie (J-x, ville, date), puis l'outil lui-même : agenda ou grille du mois.
+   IMAGE : paysage de saison derrière l'en-tête, grande borne de la prochaine sortie, convoi de véhicules anciens sur la route, véhicules illustrés en marge sur grand écran.
    COULEUR et TYPO : fond blanc par défaut, mode sombre au choix du visiteur (mémorisé), blanc borne, rouge capuchon, asphalte, jaune marquage ; Barlow Condensed pour l'affichage, Barlow pour le texte.
    MISE EN PAGE : titre et chiffres à gauche, borne à droite, route pleine largeur, barre d'outils compacte ; sur mobile tout s'empile. */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#17191d;--mute:#555b66;--line:#e4e5e8;--soft:#f3f4f6;--red:#c8102e;--asph:#2c2f34;--yel:#ffcc00;--blue:#1f56b3;--field:#fff;--box:#b9bdc5;--free:#e6f4ea;--freeink:#14632f}
@@ -27,6 +27,14 @@ a{color:inherit}button{font:inherit;color:inherit}
 <script>try{if(localStorage.getItem("cal-ge-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="v-berline" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="88" ry="4" fill="#000" opacity=".18"/><path d="M14 72Q14 58 32 56L60 54Q72 35 94 33L128 33Q148 35 158 54L178 58Q192 60 192 72L192 80L14 80Z" fill="#7fc4c0"/><path d="M14 66L192 66L192 80L14 80Z" fill="#f2ead8"/><path d="M76 54Q84 40 96 40L108 40L108 54Z M114 40L126 40Q140 42 148 54L114 54Z" fill="#dcecf2"/><rect x="8" y="76" width="22" height="5" rx="2.5" fill="#c9ccd1"/><rect x="176" y="76" width="22" height="5" rx="2.5" fill="#c9ccd1"/><circle cx="186" cy="64" r="4" fill="#ffe28a"/><g fill="#22252a"><circle cx="52" cy="82" r="13"/><circle cx="154" cy="82" r="13"/></g><g fill="#e9ebee"><circle cx="52" cy="82" r="6"/><circle cx="154" cy="82" r="6"/></g></symbol>
+<symbol id="v-roadster" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="90" ry="4" fill="#000" opacity=".18"/><path d="M8 74Q10 62 28 61L118 59Q130 52 140 52L150 52Q170 54 186 63Q196 68 194 78L8 80Z" fill="#c8102e"/><path d="M118 59L110 44" stroke="#c9d3dc" stroke-width="3" stroke-linecap="round"/><path d="M60 60Q66 52 76 52Q84 52 88 60Z" fill="#3a2a22"/><rect x="4" y="76" width="18" height="4" rx="2" fill="#c9ccd1"/><circle cx="190" cy="68" r="4" fill="#ffe28a"/><g fill="none" stroke="#22252a" stroke-width="5"><circle cx="48" cy="81" r="12"/><circle cx="156" cy="81" r="12"/></g><g stroke="#b9bdc5" stroke-width="1.5"><path d="M48 70V92M37 81H59M40 73L56 89M56 73L40 89"/><path d="M156 70V92M145 81H167M148 73L164 89M164 73L148 89"/></g></symbol>
+<symbol id="v-fourgon" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="86" ry="4" fill="#000" opacity=".18"/><path d="M16 80L16 40Q16 28 28 28L136 28Q148 28 156 42L176 58Q188 61 188 72L188 80Z" fill="#8a97a6"/><path d="M16 64L188 64L188 70L16 70Z" fill="#6f7b89"/><path d="M140 34Q148 34 152 44L162 56L140 56Z" fill="#dcecf2"/><rect x="104" y="36" width="28" height="20" rx="3" fill="#dcecf2"/><rect x="184" y="76" width="10" height="5" rx="2.5" fill="#c9ccd1"/><circle cx="183" cy="66" r="4" fill="#ffe28a"/><g fill="#22252a"><circle cx="50" cy="82" r="12"/><circle cx="156" cy="82" r="12"/></g><g fill="#d4d8dd"><circle cx="50" cy="82" r="5"/><circle cx="156" cy="82" r="5"/></g></symbol>
+<symbol id="v-moto" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="70" ry="3.5" fill="#000" opacity=".18"/><g fill="none" stroke="#22252a" stroke-width="6"><circle cx="52" cy="74" r="17"/><circle cx="150" cy="74" r="17"/></g><path d="M52 74L84 52L120 52L150 74M84 52L100 74L120 52M136 40L150 74" fill="none" stroke="#4a4f57" stroke-width="4" stroke-linejoin="round"/><path d="M88 42Q104 34 122 42L118 52L90 52Z" fill="#1f56b3"/><path d="M66 44Q76 40 88 44L86 50L66 50Z" fill="#3a2a22"/><path d="M130 36L146 32" stroke="#4a4f57" stroke-width="4" stroke-linecap="round"/><rect x="92" y="60" width="22" height="14" rx="3" fill="#9aa1ab"/><circle cx="148" cy="40" r="4" fill="#ffe28a"/></symbol>
+<symbol id="v-tracteur" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="80" ry="4" fill="#000" opacity=".18"/><rect x="88" y="50" width="88" height="22" rx="4" fill="#d4462a"/><path d="M96 50L96 40L176 46L176 50Z" fill="#b83a22"/><rect x="164" y="26" width="5" height="22" fill="#3a3d42"/><path d="M60 30Q90 30 92 60L92 72L40 72Q30 46 60 30Z" fill="#d4462a"/><rect x="66" y="40" width="16" height="5" rx="2" fill="#3a2a22"/><path d="M84 36L92 44" stroke="#3a3d42" stroke-width="3"/><circle cx="60" cy="70" r="24" fill="#22252a"/><circle cx="60" cy="70" r="12" fill="#e2b13c"/><circle cx="158" cy="80" r="13" fill="#22252a"/><circle cx="158" cy="80" r="6" fill="#e2b13c"/><circle cx="178" cy="58" r="3.5" fill="#ffe28a"/></symbol>
+<symbol id="v-camion" viewBox="0 0 200 100"><ellipse cx="100" cy="94" rx="90" ry="4" fill="#000" opacity=".18"/><rect x="10" y="58" width="118" height="14" fill="#7a3b2e"/><g fill="#5e2c22"><rect x="12" y="42" width="5" height="16"/><rect x="48" y="42" width="5" height="16"/><rect x="86" y="42" width="5" height="16"/><rect x="122" y="42" width="5" height="16"/></g><rect x="12" y="44" width="115" height="4" fill="#5e2c22"/><path d="M130 72L130 34Q130 28 136 28L160 28Q166 28 168 34L172 50L188 56Q194 58 194 66L194 80L130 80Z" fill="#8a2f3a"/><path d="M140 34L158 34L162 50L140 50Z" fill="#dcecf2"/><circle cx="190" cy="62" r="4" fill="#ffe28a"/><rect x="186" y="76" width="10" height="5" rx="2.5" fill="#c9ccd1"/><g fill="#22252a"><circle cx="40" cy="82" r="12"/><circle cx="68" cy="82" r="12"/><circle cx="164" cy="82" r="12"/></g><g fill="#d4d8dd"><circle cx="40" cy="82" r="5"/><circle cx="68" cy="82" r="5"/><circle cx="164" cy="82" r="5"/></g></symbol>
+</defs></svg>
 
 <style>
 .hero{padding:clamp(32px,5vw,64px) 0 0}
@@ -48,14 +56,39 @@ a{color:inherit}button{font:inherit;color:inherit}
 .plaque .what{font-size:15px;line-height:1.3;color:#3a3e45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .plaque .when{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:#c8102e}
 .shadow{position:absolute;bottom:-10px;left:50%;width:340px;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:0}
-.road{height:56px;background:var(--asph);position:relative;margin-top:-1px}
+.road{height:72px;background:var(--asph);position:relative;margin-top:-1px;z-index:1}
 .road::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#f5f5f0 0 48px,transparent 48px 88px)}
 .road::after{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:var(--yel);opacity:.85}
+.hero{position:relative;overflow:hidden}
+.decor{position:absolute;inset:0;z-index:0;pointer-events:none}
+.decor svg{width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 38%,color-mix(in srgb,var(--bg) 70%,transparent) 52%,transparent 72%)}
+@media(max-width:760px){.hero::before{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 52%,color-mix(in srgb,var(--bg) 40%,transparent) 70%,transparent 85%)}}
+.sk1{fill:var(--sky1)}.sk2{fill:var(--sky2)}.hf{fill:var(--h1)}.hn{fill:var(--h2)}.ac{fill:var(--acc)}.ac2{fill:var(--acc2)}.tr{fill:var(--trunk)}.lum{fill:var(--lum)}
+.s-hiver{--sky1:#d7e4f1;--sky2:#f4f8fb;--h1:#c4d3e1;--h2:#e9f0f6;--acc:#ffffff;--acc2:#9fb3c6;--trunk:#7d8893;--lum:#fff6d8}
+.s-printemps{--sky1:#cfe6f7;--sky2:#f3f9fd;--h1:#b8d99a;--h2:#d9edc3;--acc:#f5b6c8;--acc2:#fbd8e2;--trunk:#7a5b43;--lum:#fff1b8}
+.s-ete{--sky1:#bfe0f7;--sky2:#fdf6e3;--h1:#d9c27a;--h2:#ecd99b;--acc:#7f9a4a;--acc2:#a7bf6a;--trunk:#7a5b43;--lum:#ffd75e}
+.s-automne{--sky1:#f1dcc6;--sky2:#fbf1e6;--h1:#d8a36a;--h2:#ecc89a;--acc:#d4682a;--acc2:#e8a23c;--trunk:#6b4a35;--lum:#ffcf8a}
+:root[data-mode=dark] .s-hiver{--sky1:#0e1726;--sky2:#1a2638;--h1:#243246;--h2:#2f3e53;--acc:#d6e2ee;--acc2:#4b5d72;--trunk:#55606c;--lum:#e8edf5}
+:root[data-mode=dark] .s-printemps{--sky1:#0f1a26;--sky2:#1c2a36;--h1:#25402e;--h2:#2f4c37;--acc:#b77e90;--acc2:#7d5866;--trunk:#4a3a2d;--lum:#e8edf5}
+:root[data-mode=dark] .s-ete{--sky1:#101a2a;--sky2:#22304a;--h1:#4a4230;--h2:#5a5038;--acc:#4d6232;--acc2:#5f7840;--trunk:#4a3a2d;--lum:#f3ead0}
+:root[data-mode=dark] .s-automne{--sky1:#151520;--sky2:#2a2433;--h1:#4d3826;--h2:#5d442d;--acc:#9c4a20;--acc2:#a8732c;--trunk:#3e2c20;--lum:#f3e2c8}
+.saison{display:inline-block;margin-bottom:16px;font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.road{height:72px}
+.convoi{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.convoi svg{position:absolute;bottom:4px;height:54px;width:108px}
+.convoi .roule{animation:roule 48s linear infinite}
+@keyframes roule{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
+@media(max-width:600px){.convoi svg{height:40px;width:80px}}
+
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{min-height:300px}.borne{height:280px}.cap b{font-size:52px}}
 </style>
-<header class="hero">
+<header class="hero" id="hero">
+  <div class="decor" id="decor" aria-hidden="true"></div>
   <div class="wrap">
     <div>
+      <span class="saison" id="saison"></span>
       <h1>Les anciennes en Grand Est <span>Le calendrier des sorties de collection</span></h1>
       <p>Rassemblements, bourses d'échanges, salons et balades d'autos, motos et tracteurs anciens, des Ardennes au Haut-Rhin. Mis à jour chaque semaine.</p>
       <div class="stats">
@@ -72,7 +105,12 @@ a{color:inherit}button{font:inherit;color:inherit}
       <div class="shadow"></div>
     </div>
   </div>
-  <div class="road" aria-hidden="true"></div>
+  <div class="road" aria-hidden="true"><div class="convoi">
+    <svg viewBox="0 0 200 100" style="left:6%"><use href="#v-tracteur"/></svg>
+    <svg viewBox="0 0 200 100" style="left:24%"><use href="#v-berline"/></svg>
+    <svg viewBox="0 0 200 100" style="left:41%"><use href="#v-moto"/></svg>
+    <svg viewBox="0 0 200 100" class="roule" style="left:0"><use href="#v-roadster"/></svg>
+  </div></div>
 </header>
 
 <style>
@@ -105,6 +143,17 @@ select.field{padding-right:28px;background:var(--field);color:var(--ink)}
 
 <style>
 main{padding:8px 0 64px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1240px) minmax(0,1fr)}
+.lay>.wrap{width:100%}
+.rail{padding:48px 16px;display:none}
+.rail .stk{position:sticky;top:96px;display:flex;flex-direction:column;gap:28px;align-items:center}
+.rail figure{margin:0;text-align:center;width:100%;max-width:200px}
+.rail svg{width:100%;height:auto;display:block}
+.rail figcaption{font:700 14px/1.2 "Barlow Condensed",sans-serif;color:var(--mute);margin-top:4px}
+.rail-l svg{transform:scaleX(-1)}
+@media(min-width:1600px){.rail{display:block}}
+@media(max-width:1599px){.lay{display:block}}
+
 .mh{display:flex;align-items:baseline;gap:12px;margin:48px 0 8px;scroll-margin-top:80px}
 .mh h2{font-size:clamp(32px,4vw,44px);line-height:1;margin:0}
 .mh span{font:700 16px/1 "Barlow Condensed",sans-serif;color:var(--red)}
@@ -147,8 +196,10 @@ main{padding:8px 0 64px}
 .daylist{margin-top:24px}
 @media(max-width:600px){.cell{min-height:64px;padding:4px}.pill{font-size:0;height:8px;padding:0}.more{font-size:12px}}
 </style>
-<main>
+<main class="lay">
+  <aside class="rail rail-l" aria-hidden="true"><div class="stk"><figure><svg viewBox="0 0 200 100"><use href="#v-berline"/></svg><figcaption>Berline des années 50</figcaption></figure><figure><svg viewBox="0 0 200 100"><use href="#v-moto"/></svg><figcaption>Moto ancienne</figcaption></figure><figure><svg viewBox="0 0 200 100"><use href="#v-tracteur"/></svg><figcaption>Tracteur agricole</figcaption></figure></div></aside>
   <div class="wrap" id="view"><p class="empty">Chargement des manifestations…</p></div>
+  <aside class="rail rail-r" aria-hidden="true"><div class="stk"><figure><svg viewBox="0 0 200 100"><use href="#v-roadster"/></svg><figcaption>Roadster</figcaption></figure><figure><svg viewBox="0 0 200 100"><use href="#v-fourgon"/></svg><figcaption>Fourgonnette</figcaption></figure><figure><svg viewBox="0 0 200 100"><use href="#v-camion"/></svg><figcaption>Camion plateau</figcaption></figure></div></aside>
 </main>
 
 <style>
@@ -280,7 +331,33 @@ $("mens").addEventListener("change",e=>{st.mens=e.target.checked;save();render()
 $("past").addEventListener("change",e=>{st.past=e.target.checked;render()});
 $("free").addEventListener("change",e=>{st.free=e.target.checked;render()});
 const setMode=d=>{document.documentElement.dataset.mode=d?"dark":"light";$("dark").checked=d;try{localStorage.setItem("cal-ge-mode",d?"dark":"light")}catch(x){}};
-$("dark").addEventListener("change",e=>setMode(e.target.checked));
+$("dark").addEventListener("change",e=>{setMode(e.target.checked);scene()});
+function scene(){
+  const m=today.getMonth(),s=m===11||m<2?"hiver":m<5?"printemps":m<8?"ete":"automne";
+  $("hero").classList.add("s-"+s);
+  $("saison").textContent={hiver:"Saison d'hiver",printemps:"Saison de printemps",ete:"Saison d'été",automne:"Saison d'automne"}[s];
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const W=1440,H=480;let g="";
+  g+=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>`;
+  g+=`<rect width="${W}" height="${H}" fill="url(#skyg)"/>`;
+  const dark=document.documentElement.dataset.mode==="dark";
+  g+=`<circle class="lum" cx="1180" cy="${s==="hiver"?120:96}" r="${s==="ete"?56:44}" opacity="${s==="ete"?1:.9}"/>`;
+  if(dark)for(let i=0;i<40;i++)g+=`<circle class="lum" cx="${(720+rnd()*720)|0}" cy="${(20+rnd()*200)|0}" r="${(rnd()*1.6+.6).toFixed(1)}" opacity=".7"/>`;
+  g+=`<path class="hf" d="M0 330 C180 270 320 300 480 280 C660 256 780 300 960 270 C1120 244 1260 280 1440 256 L1440 480 L0 480Z"/>`;
+  if(s==="hiver")g+=`<path class="ac" d="M0 330 C180 270 320 300 480 280 C660 256 780 300 960 270 C1120 244 1260 280 1440 256 L1440 272 C1260 296 1120 262 960 288 C780 316 660 274 480 298 C320 318 180 290 0 346Z" opacity=".9"/>`;
+  g+=`<path class="hn" d="M0 400 C220 360 380 390 600 372 C820 352 980 392 1180 368 C1300 354 1380 366 1440 360 L1440 480 L0 480Z"/>`;
+  const tree=(x,y,k)=>{let t=`<rect class="tr" x="${x-3*k}" y="${y-34*k}" width="${6*k}" height="${34*k}" rx="${2*k}"/>`;
+    if(s==="hiver")t+=`<path d="M${x} ${y-30*k}L${x-14*k} ${y-50*k}M${x} ${y-24*k}L${x+16*k} ${y-46*k}M${x} ${y-40*k}L${x+4*k} ${y-60*k}" stroke="var(--trunk)" stroke-width="${2.5*k}" fill="none"/>`;
+    else t+=`<circle class="ac" cx="${x}" cy="${y-48*k}" r="${22*k}"/><circle class="ac2" cx="${x-12*k}" cy="${y-40*k}" r="${14*k}"/><circle class="ac2" cx="${x+13*k}" cy="${y-42*k}" r="${12*k}"/>`;return t};
+  if(s==="ete"){for(let r=0;r<7;r++){const y=300+r*16;g+=`<path d="M560 ${y+20} C800 ${y} 1100 ${y+14} 1440 ${y-6}" stroke="var(--acc)" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round" fill="none" opacity=".9"/>`}}
+  [[800,368,.9],[900,380,1.15],[1030,362,.85],[1340,360,1.05],[1420,372,.75]].forEach(([x,y,k])=>{if(s!=="ete"||x>1300)g+=tree(x,y,k)});
+  if(s==="hiver")for(let i=0;i<90;i++)g+=`<circle class="ac" cx="${(720+rnd()*720)|0}" cy="${(rnd()*440)|0}" r="${(rnd()*2.4+1).toFixed(1)}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;
+  if(s==="automne")for(let i=0;i<34;i++){const x=(720+rnd()*720)|0,y=(60+rnd()*340)|0;g+=`<ellipse class="${rnd()>.5?"ac":"ac2"}" cx="${x}" cy="${y}" rx="6" ry="3" transform="rotate(${(rnd()*180)|0} ${x} ${y})"/>`}
+  if(s==="printemps")for(let i=0;i<40;i++)g+=`<circle class="ac" cx="${(720+rnd()*720)|0}" cy="${(80+rnd()*300)|0}" r="${(rnd()*2.6+1.2).toFixed(1)}" opacity=".85"/>`;
+  $("decor").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">${g}</svg>`;
+}
+scene();
+
 
 (async()=>{
   try{
